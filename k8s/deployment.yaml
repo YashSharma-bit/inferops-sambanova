@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inferops-exporter
+  namespace: inference-prod
+  labels:
+    app: inferops-exporter
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: inferops-exporter
+  template:
+    metadata:
+      labels:
+        app: inferops-exporter
+    spec:
+      containers:
+        - name: exporter
+          image: ghcr.io/yashsharma-bit/inferops-exporter:latest
+          ports:
+            - name: http
+              containerPort: 8000
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

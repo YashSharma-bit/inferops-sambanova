@@ -1,0 +1,33 @@
+name: InferOps CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate YAML manifests (K8s, Prometheus, Ansible)
+        run: |
+          python -c "import glob, yaml; [list(yaml.safe_load_all(open(f))) for f in glob.glob('k8s/*.yaml') + glob.glob('monitoring/*.yml') + glob.glob('infra/ansible/*.yml')]; print('YAML validation OK')"
+
+      - name: Run pytest suite
+        run: python -m pytest -v
+
+      - name: Run scrape and SLO benchmark
+        run: python -m app.benchmark

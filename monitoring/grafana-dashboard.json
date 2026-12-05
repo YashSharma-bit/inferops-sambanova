@@ -1,0 +1,33 @@
+{
+  "title": "InferOps AI Inference SLO Dashboard",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Decode Throughput (tokens/sec)",
+      "type": "timeseries",
+      "targets": [{ "expr": "inferops_tokens_per_second" }]
+    },
+    {
+      "id": 2,
+      "title": "Time To First Token (TTFT ms)",
+      "type": "stat",
+      "targets": [{ "expr": "inferops_ttft_ms" }]
+    },
+    {
+      "id": 3,
+      "title": "p95 Request Latency (ms)",
+      "type": "timeseries",
+      "targets": [{ "expr": "inferops_p95_latency_ms" }]
+    },
+    {
+      "id": 4,
+      "title": "Host CPU & Memory (%)",
+      "type": "timeseries",
+      "targets": [
+        { "expr": "inferops_host_cpu_percent" },
+        { "expr": "inferops_host_memory_percent" }
+      ]
+    }
+  ]
+}

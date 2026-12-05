@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: inferops-exporter
+  namespace: inference-prod
+  labels:
+    app: inferops-exporter
+spec:
+  type: ClusterIP
+  selector:
+    app: inferops-exporter
+  ports:
+    - name: metrics
+      port: 8000
+      targetPort: 8000
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: inferops-exporter-monitor
+  namespace: inference-prod
+spec:
+  selector:
+    matchLabels:
+      app: inferops-exporter
+  endpoints:
+    - port: metrics
+      interval: 15s
+      path: /metrics

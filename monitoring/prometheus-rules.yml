@@ -1,0 +1,18 @@
+groups:
+  - name: inferops-inference-slos
+    rules:
+      - alert: HighInferenceP95Latency
+        expr: inferops_p95_latency_ms > 500
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Inference p95 latency exceeded 500ms SLO"
+
+      - alert: InferenceQueueSaturation
+        expr: inferops_queue_depth > 25
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Inference request queue depth exceeded 25"
